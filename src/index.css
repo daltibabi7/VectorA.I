@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-charcoal: #111214;
+  --color-surface: #15171a;
+  --color-crimson: #ed102b;
+  --color-crimson-deep: #b80b20;
+  --color-silver: #c7c9ce;
+  --color-slate-muted: #a5a5a5;
+  --font-heading: "Sora", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono-data: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #050505;
+  color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-data {
+  font-family: var(--font-mono-data);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision metallic & architectural utilities */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 24, 28, 0.78) 0%,
+    rgba(13, 14, 17, 0.88) 100%
+  );
+  border: 1px solid rgba(199, 201, 206, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.glass-panel-hover {
+  transition: border-color 280ms ease, transform 280ms ease, box-shadow 280ms ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(237, 16, 43, 0.42);
+  box-shadow: 0 24px 60px -28px rgba(237, 16, 43, 0.22),
+    0 12px 32px -16px rgba(0, 0, 0, 0.9);
+  transform: translateY(-3px);
+}
+
+.silver-hairline {
+  background: linear-gradient(
+    90deg,
+    rgba(199, 201, 206, 0) 0%,
+    rgba(199, 201, 206, 0.26) 50%,
+    rgba(199, 201, 206, 0) 100%
+  );
+}
+
+.crimson-hairline {
+  background: linear-gradient(
+    90deg,
+    rgba(237, 16, 43, 0) 0%,
+    rgba(237, 16, 43, 0.65) 50%,
+    rgba(237, 16, 43, 0) 100%
+  );
+}
+
+.metallic-text {
+  background: linear-gradient(180deg, #ffffff 0%, #c7c9ce 62%, #8e9299 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #ed102b;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px -10px rgba(237, 16, 43, 0.55);
+  transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #d60d26;
+  box-shadow: 0 14px 36px -8px rgba(237, 16, 43, 0.72);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(17, 18, 20, 0.72);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(199, 201, 206, 0.28);
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(28, 30, 34, 0.9);
+  transform: translateY(-1px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono-data);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c7c9ce;
+}
+
+.bg-grid-subtle {
+  background-image: linear-gradient(
+      to right,
+      rgba(199, 201, 206, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(199, 201, 206, 0.035) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+/* Blend original black-background Vector AI logo cleanly into dark surfaces */
+.logo-blend {
+  mix-blend-mode: lighten;
+}
+
+/* Subtle architectural scan line for media frames */
+@keyframes slowPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-slow-pulse {
+  animation: slowPulse 4.5s ease-in-out infinite;
+}
